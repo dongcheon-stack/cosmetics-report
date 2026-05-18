@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>화장품·뷰티 산업 분석 · 시리즈 0호 · v10</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --ink: #1a1a1a; --ink-2: #404040; --muted: #737373;
+    --line: #e7e5e4; --line-soft: #f5f5f4;
+    --bg: #ffffff; --bg-soft: #fafaf9;
+    --accent: #8b1e3f; --accent-soft: #fef2f5;
+    --pos: #166534; --pos-soft: #f0fdf4;
+    --neg: #991b1b; --neg-soft: #fef2f2;
+    --warn: #9a3412; --warn-soft: #fff7ed;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg-soft); }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    color: var(--ink);
+    font-feature-settings: 'ss01', 'ss02', 'tnum';
+    -webkit-font-smoothing: antialiased; line-height: 1.6; font-size: 16px;
+  }
+  .page {
+    max-width: 920px; margin: 0 auto;
+    background: var(--bg); padding: 96px 88px;
+    border-bottom: 1px solid var(--line);
+  }
+  .page:first-of-type { padding-top: 120px; }
+  .page:last-of-type { border-bottom: none; padding-bottom: 120px; }
+  .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 18px; }
+  h1 { font-size: 44px; font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 18px; }
+  h2 { font-size: 32px; font-weight: 800; line-height: 1.2; letter-spacing: -0.022em; margin-bottom: 14px; }
+  h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.012em; margin: 40px 0 16px; color: var(--ink); }
+  h3:first-child { margin-top: 0; }
+  .lede { font-size: 19px; line-height: 1.55; color: var(--ink-2); margin-bottom: 40px; font-weight: 400; max-width: 680px; }
+  p { color: var(--ink-2); margin-bottom: 14px; }
+  .pagetop {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 24px; margin-bottom: 48px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .pagetop .meta { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .pagetop .pageno { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .thesis {
+    margin: 32px 0; padding: 32px 32px;
+    background: #1a1a1a; color: #fafaf9;
+    border-left: 5px solid var(--accent);
+  }
+  .thesis .label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 14px; }
+  .thesis .text { font-size: 24px; line-height: 1.5; font-weight: 700; letter-spacing: -0.012em; color: #fafaf9; }
+  .thesis .text strong { color: var(--accent); }
+
+  .hero {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin: 32px 0;
+  }
+  .hero > div { padding: 24px 20px 24px 0; border-right: 1px solid var(--line); }
+  .hero > div:last-child { border-right: none; padding-right: 0; }
+  .hero .label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px; }
+  .hero .value { font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+  .hero .delta { font-size: 12px; color: var(--muted); }
+
+  .callout { margin: 32px 0; padding: 28px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .callout .label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .callout .text { font-size: 22px; line-height: 1.5; font-weight: 600; color: var(--ink); letter-spacing: -0.012em; }
+  .callout .text strong { color: var(--accent); font-weight: 700; }
+
+  .big-stat { margin: 32px 0; padding: 32px 28px; background: var(--accent-soft); border-left: 4px solid var(--accent); }
+  .big-stat .label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+  .big-stat .stat { font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; margin-bottom: 12px; color: var(--ink); }
+  .big-stat .stat .unit { font-size: 22px; font-weight: 700; color: var(--muted); }
+  .big-stat .stat .accent { color: var(--accent); }
+  .big-stat .ctx { font-size: 16px; color: var(--ink-2); line-height: 1.55; max-width: 620px; }
+  .big-stat.pos { background: var(--pos-soft); border-left-color: var(--pos); }
+  .big-stat.pos .label { color: var(--pos); }
+  .big-stat.pos .stat .accent { color: var(--pos); }
+  .big-stat.neg { background: var(--neg-soft); border-left-color: var(--neg); }
+  .big-stat.neg .label { color: var(--neg); }
+  .big-stat.neg .stat .accent { color: var(--neg); }
+
+  .data-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+  .data-table th { text-align: left; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); padding: 12px 12px; border-bottom: 1px solid var(--ink); }
+  .data-table th.num, .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .data-table td { padding: 14px 12px; border-bottom: 1px solid var(--line-soft); color: var(--ink-2); }
+  .data-table tr.hl td { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+  .data-table tr.hl td:first-child { border-left: 3px solid var(--accent); padding-left: 9px; }
+  .data-table .pos { color: var(--pos); font-weight: 600; }
+  .data-table .neg { color: var(--neg); font-weight: 600; }
+  .data-table .stack { background: var(--pos-soft); color: var(--pos); font-weight: 700; }
+  .data-table .burn { background: var(--neg-soft); color: var(--neg); font-weight: 700; }
+
+  .chart { margin: 28px 0 16px; padding: 16px 0; }
+  .chart-tall { height: 360px; position: relative; }
+  .chart-std { height: 280px; position: relative; }
+  .chart-short { height: 220px; position: relative; }
+  .chart-cap { font-size: 13px; color: var(--muted); margin-top: 14px; max-width: 620px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 28px 0; border: 1px solid var(--line); }
+  .two-col > div { padding: 28px 26px; }
+  .two-col.split .stack { background: var(--pos-soft); border-right: 1px solid var(--line); }
+  .two-col.split .burn { background: var(--neg-soft); }
+  .two-col .tag { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+  .two-col.split .stack .tag { color: var(--pos); }
+  .two-col.split .burn .tag { color: var(--neg); }
+  .two-col h4 { font-size: 20px; font-weight: 800; letter-spacing: -0.014em; margin-bottom: 16px; line-height: 1.3; }
+  .two-col table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 4px; }
+  .two-col td { padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+  .two-col td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .two-col .big-num { font-size: 36px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin: 6px 0 16px; }
+  .two-col.split .stack .big-num { color: var(--pos); }
+  .two-col.split .burn .big-num { color: var(--neg); }
+  .two-col p { font-size: 13.5px; line-height: 1.6; margin-bottom: 8px; }
+
+  .compare-row { display: grid; grid-template-columns: 1fr 60px 1fr; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line-soft); font-size: 14px; }
+  .compare-row .stack-side { text-align: left; padding-right: 16px; }
+  .compare-row .stack-side .v { font-size: 20px; font-weight: 800; color: var(--pos); font-variant-numeric: tabular-nums; }
+  .compare-row .burn-side { text-align: right; padding-left: 16px; }
+  .compare-row .burn-side .v { font-size: 20px; font-weight: 800; color: var(--neg); font-variant-numeric: tabular-nums; }
+  .compare-row .axis { text-align: center; font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .compare-row .label-small { font-size: 11px; color: var(--muted); }
+
+  .series-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 24px 0; }
+  .series-card { padding: 18px 22px; border: 1px solid var(--line); background: var(--bg-soft); }
+  .series-card .month { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
+  .series-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.012em; }
+  .series-card p { font-size: 13px; line-height: 1.5; }
+
+  .cover-meta { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .cover-meta > div { padding: 0 24px 0 0; border-right: 1px solid var(--line); }
+  .cover-meta > div:last-child { border-right: none; }
+  .cover-meta .l { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 8px; }
+  .cover-meta .v { font-size: 16px; font-weight: 700; color: var(--ink); }
+
+  .footer-note { margin-top: 80px; padding: 24px 0; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); line-height: 1.6; }
+  ul.bullets { margin: 14px 0 14px 18px; padding: 0; }
+  ul.bullets li { font-size: 14.5px; color: var(--ink-2); line-height: 1.7; margin-bottom: 4px; }
+
+  .ccc-formula {
+    margin: 28px 0; padding: 24px 28px;
+    background: var(--bg-soft); border: 1px solid var(--line);
+    font-family: 'Pretendard', sans-serif;
+  }
+  .ccc-formula .fname { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .ccc-formula .formula { font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: -0.014em; line-height: 1.4; }
+  .ccc-formula .formula .plus { color: var(--neg); }
+  .ccc-formula .formula .minus { color: var(--pos); }
+  .ccc-formula .note { font-size: 13.5px; color: var(--muted); margin-top: 12px; line-height: 1.55; }
+
+  .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0; }
+  .guide-card { padding: 22px 22px; border: 1px solid var(--line); background: var(--bg-soft); }
+  .guide-card .stage { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .guide-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+  .guide-card p { font-size: 13.5px; line-height: 1.55; margin-bottom: 6px; }
+  .guide-card .ref { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 10px; }
+
+  /* ============ PRINT (A4 가로) ============ */
+  @media print {
+    @page { size: A4 landscape; margin: 0; }
+    html, body {
+      background: white;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      margin: 0; padding: 0;
+    }
+    .page {
+      max-width: none !important;
+      width: 297mm; height: 210mm;
+      margin: 0; padding: 10mm 14mm;
+      page-break-after: always;
+      page-break-inside: avoid;
+      border: none; overflow: hidden;
+      box-sizing: border-box;
+      display: flex; flex-direction: column;
+    }
+    .page:first-of-type { padding-top: 14mm !important; }
+    .page:last-of-type { page-break-after: auto; }
+
+    body { font-size: 11px; line-height: 1.45; }
+    h1 { font-size: 30px; margin-bottom: 10px; line-height: 1.15; }
+    h2 { font-size: 20px; margin-bottom: 8px; line-height: 1.2; }
+    h3 { font-size: 12.5px; margin: 14px 0 6px; line-height: 1.3; }
+    h3:first-child { margin-top: 0; }
+    .lede { font-size: 12.5px; line-height: 1.45; margin-bottom: 14px; max-width: 700px; }
+    p { margin-bottom: 6px; font-size: 11px; line-height: 1.45; }
+
+    .pagetop { padding-bottom: 8px; margin-bottom: 14px; }
+    .pagetop .meta, .pagetop .pageno { font-size: 9px; }
+    .eyebrow { font-size: 9px; margin-bottom: 8px; }
+
+    /* Hero */
+    .hero { margin: 12px 0; }
+    .hero > div { padding: 10px 10px 10px 0; }
+    .hero .label { font-size: 9px; margin-bottom: 4px; }
+    .hero .value { font-size: 20px; margin-bottom: 2px; }
+    .hero .delta { font-size: 10px; }
+
+    /* Findings */
+    .findings { grid-template-columns: repeat(3, 1fr) !important; gap: 8px; margin: 12px 0; }
+    .finding-card { padding: 10px 12px; }
+    .finding-card .num { font-size: 9.5px; margin-bottom: 3px; }
+    .finding-card h4 { font-size: 11.5px; margin-bottom: 4px; line-height: 1.25; }
+    .finding-card p { font-size: 9.5px; line-height: 1.4; margin-bottom: 3px; }
+
+    /* Big-stat */
+    .big-stat { padding: 14px 16px; margin: 12px 0; }
+    .big-stat .label { font-size: 9px; margin-bottom: 6px; }
+    .big-stat .stat { font-size: 24px; margin-bottom: 6px; line-height: 1.1; }
+    .big-stat .stat .unit { font-size: 14px; }
+    .big-stat .ctx { font-size: 11px; line-height: 1.45; max-width: none; }
+
+    /* Callout */
+    .callout { padding: 12px 0; margin: 12px 0; }
+    .callout .label { font-size: 9px; margin-bottom: 6px; }
+    .callout .text { font-size: 13px; line-height: 1.4; }
+
+    /* Thesis box */
+    .thesis { padding: 16px 18px; margin: 14px 0; }
+    .thesis .label { font-size: 9px; margin-bottom: 6px; }
+    .thesis .text { font-size: 14px; line-height: 1.35; }
+
+    /* Tables */
+    .data-table { font-size: 10px; margin: 10px 0; }
+    .data-table th { padding: 6px 8px; font-size: 9px; border-bottom-width: 1px; }
+    .data-table td { padding: 6px 8px; }
+
+    /* Charts — 컨테이너 명시적 height, canvas는 부모에 맞춤 */
+    .chart { margin: 10px 0; padding: 0; }
+    .chart-tall { height: 200px !important; max-height: 200px; position: relative; }
+    .chart-std { height: 160px !important; max-height: 160px; position: relative; }
+    .chart-short { height: 130px !important; max-height: 130px; position: relative; }
+    .chart canvas { max-width: 100% !important; max-height: 100% !important; }
+    .chart-cap { font-size: 10px; line-height: 1.4; margin-top: 6px; max-width: none; }
+
+    /* Two-col */
+    .two-col { gap: 10px; margin: 12px 0; }
+    .col-card { padding: 12px 14px; }
+    .col-card .head { font-size: 9px; margin-bottom: 6px; }
+    .col-card h4 { font-size: 13px; margin-bottom: 6px; }
+    .col-card p { font-size: 10.5px; margin-bottom: 4px; line-height: 1.45; }
+    .col-card ul { margin: 4px 0 0 14px; }
+    .col-card li { font-size: 10px; line-height: 1.45; margin-bottom: 2px; }
+
+    /* Two-col split (Part 3/4 STACK·BURN 카드) */
+    .two-col.split > div { padding: 14px 16px; }
+    .two-col .tag { font-size: 9px; margin-bottom: 8px; }
+    .two-col h4 { font-size: 12px; margin-bottom: 8px; }
+    .two-col .big-num { font-size: 26px; margin: 2px 0 8px; }
+    .two-col table { font-size: 10px; margin-top: 0; }
+    .two-col td { padding: 4px 0; }
+    .two-col p { font-size: 10.5px; line-height: 1.45; }
+
+    /* Compare rows */
+    .compare-row { padding: 7px 0; font-size: 10.5px; grid-template-columns: 1fr 50px 1fr; }
+    .compare-row .v { font-size: 13px; }
+    .compare-row .label-small { font-size: 9px; }
+    .compare-row .axis { font-size: 8.5px; }
+
+    /* Series cards (12개를 한 페이지에) */
+    .series-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 6px; margin: 10px 0; }
+    .series-card { padding: 8px 10px; }
+    .series-card .month { font-size: 9px; margin-bottom: 3px; }
+    .series-card h4 { font-size: 10.5px; margin-bottom: 3px; line-height: 1.25; }
+    .series-card p { font-size: 9px; line-height: 1.35; }
+
+    /* Group hero */
+    .group-hero { margin: 10px 0; }
+    .group-hero > div { padding: 10px 8px 10px 0; }
+    .group-hero .k { font-size: 8.5px; margin-bottom: 4px; }
+    .group-hero .v { font-size: 17px; }
+
+    /* Bullets */
+    ul.bullets { margin: 6px 0 6px 14px; }
+    ul.bullets li { font-size: 10.5px; line-height: 1.45; margin-bottom: 2px; }
+
+    /* Cover (p1) */
+    .page:first-of-type h1 { font-size: 42px !important; margin-top: 12px !important; }
+    .page:first-of-type .lede { font-size: 13px !important; margin-top: 14px !important; margin-bottom: 0 !important; max-width: 540px; }
+    .cover-meta { margin-top: 28px !important; padding-top: 12px; }
+    .cover-meta .l { font-size: 9px; }
+    .cover-meta .v { font-size: 12px; }
+    .footer-note { margin-top: 28px !important; padding: 10px 0; font-size: 9px; line-height: 1.5; }
+
+    /* CCC formula */
+    .ccc-formula { padding: 14px 18px; margin: 10px 0; }
+    .ccc-formula .fname { font-size: 10px; margin-bottom: 6px; }
+    .ccc-formula .formula { font-size: 18px; }
+    .ccc-formula .note { font-size: 10px; margin-top: 8px; }
+
+    /* Guide grid */
+    .guide-grid { gap: 8px; margin: 14px 0; }
+    .guide-card { padding: 10px 12px; }
+    .guide-card .stage { font-size: 9px; margin-bottom: 4px; }
+    .guide-card h4 { font-size: 11px; margin-bottom: 6px; }
+    .guide-card p { font-size: 10px; line-height: 1.45; margin-bottom: 3px; }
+    .guide-card .ref { font-size: 9.5px; margin-top: 6px; }
+
+    /* Avoid breaks */
+    h2, h3, table, .chart, .big-stat, .callout, .thesis, .two-col, .findings, .series-grid, .compare-row {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- 01. 표지 -->
+<section class="page">
+  <div class="eyebrow">화장품·뷰티 산업 분석 · 시리즈 0호 · 2026년 2분기 · v10</div>
+  <h1 style="margin-top: 40px; font-size: 60px;">
+    같은 성장,<br/>
+    갈린 현금.
+  </h1>
+  <div class="lede" style="margin-top: 30px; max-width: 580px; font-size: 21px;">
+    매출 성장률이 거의 같은 화장품 회사들. 누구는 현금이 쌓이고, 누구는 현금이 탄다. 그 격차는 매출 성장이나 광고비 비중이 아닌 — <strong>현금전환주기(CCC) 최적화</strong>에서 온다.
+  </div>
+
+  <div class="cover-meta">
+    <div><div class="l">표본</div><div class="v">59개사 · 화장품 D2C</div></div>
+    <div><div class="l">기간</div><div class="v">2025-05 ~ 2026-04</div></div>
+    <div><div class="l">발행</div><div class="v">고위드 인사이트 · 시리즈 0호</div></div>
+  </div>
+
+
+</section>
+
+<!-- 02. 목차 + thesis -->
+<section class="page">
+  <div class="pagetop"><div class="meta">화장품·뷰티 · 시리즈 0호 · v10</div><div class="pageno">02</div></div>
+  <div class="eyebrow">목차</div>
+  <h2 style="margin-bottom: 20px;">차례</h2>
+
+  <div class="thesis">
+    <div class="label">이 리포트의 단 하나의 주장</div>
+    <div class="text">
+      매출 성장률이 같아도 현금은 갈린다.<br/>
+      그 격차는 <strong>운전자본 사이클(CCC)</strong>에서 온다 — 그리고 어느 축이 결정 변수인지는 <strong>성장 단계마다 다르다</strong>.
+    </div>
+  </div>
+
+  <table class="data-table">
+    <tbody>
+      <tr><td style="width:60px; font-weight:700; color:var(--accent);">01</td><td>한눈에 보기 — 같은 성장, 갈린 현금</td><td class="num">03</td></tr>
+      <tr><td colspan="3" style="padding:14px 14px 6px; font-size:11px; font-weight:800; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase;">Part 1 · 그림</td></tr>
+      <tr><td style="font-weight:700; color:var(--accent);">02</td><td>같은 성장률, 다른 현금 — 100~200% 성장 9개사의 분기</td><td class="num">04</td></tr>
+      <tr><td colspan="3" style="padding:14px 14px 6px; font-size:11px; font-weight:800; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase;">Part 2 · 프레임</td></tr>
+      <tr><td style="font-weight:700; color:var(--accent);">03</td><td>CCC — 화장품 브랜드가 손댈 수 있는 운전자본 변수</td><td class="num">05</td></tr>
+      <tr><td colspan="3" style="padding:14px 14px 6px; font-size:11px; font-weight:800; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase;">Part 3 · 급성장 단계 → DPO</td></tr>
+      <tr><td style="font-weight:700; color:var(--accent);">04</td><td>100~200% 성장기 — 단 10일의 지급기간 격차가 현금 운명을 가른다</td><td class="num">06</td></tr>
+      <tr><td style="font-weight:700; color:var(--accent);">05</td><td>익명 사례 — 같은 50~60억대, 다른 36일 지급기간</td><td class="num">07</td></tr>
+      <tr><td colspan="3" style="padding:14px 14px 6px; font-size:11px; font-weight:800; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase;">Part 4 · 정체 단계 → DSO + 카드 활용</td></tr>
+      <tr><td style="font-weight:700; color:var(--accent);">06</td><td>0~20% 정체기 — 매출 안정성과 카드 활용의 격차</td><td class="num">08</td></tr>
+      <tr><td style="font-weight:700; color:var(--accent);">07</td><td>익명 사례 — 같은 정체, 다른 결제 방식</td><td class="num">09</td></tr>
+      <tr><td colspan="3" style="padding:14px 14px 6px; font-size:11px; font-weight:800; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase;">요약</td></tr>
+      <tr><td style="font-weight:700; color:var(--accent);">08</td><td>요약 — 단계별 결정 변수와 안 다룬 것들</td><td class="num">10</td></tr>
+      <tr><td colspan="3" style="padding:14px 14px 6px; font-size:11px; font-weight:800; color:var(--muted); letter-spacing:0.14em; text-transform:uppercase;">데이터와 다음 시리즈</td></tr>
+      <tr><td style="font-weight:700; color:var(--accent);">09</td><td>왜 고위드만 이 분석을 만들 수 있는가</td><td class="num">11</td></tr>
+      <tr><td style="font-weight:700; color:var(--accent);">10</td><td>다음 12개월 시리즈 예고</td><td class="num">12</td></tr>
+      <tr><td style="font-weight:700; color:var(--accent);">11</td><td>부록 — 데이터 정의와 방법론</td><td class="num">13</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 03. 한눈에 보기 -->
+<section class="page">
+  <div class="pagetop"><div class="meta">01 · 한눈에 보기</div><div class="pageno">03</div></div>
+  <div class="eyebrow">한눈에 보기 — 단 하나의 그림</div>
+  <h2>매출 +100% 성장 9개사, 그러나 현금은 두 갈래로</h2>
+  <p class="lede" style="margin-top: 16px;">
+    화장품 산업의 호황은 진짜. 표본 49%가 30% 이상 성장. 그러나 같은 호황 위에서 회사마다 현금이 다르게 움직임. 매출 성장률을 같게 맞춘 9개사를 보면 — 6개사는 현금이 쌓이고, 3개사는 탄다. 차이는 어디서 오는가.
+  </p>
+
+  <div class="chart">
+    <div class="chart-tall"><canvas id="chartScatter"></canvas></div>
+    <div class="chart-cap">매출 YoY +100~200% 구간 9개사. X축 = 매출 성장률, Y축 = OCF/매출. 거의 같은 성장률(가로 좁은 범위)인데 세로(현금)는 −28% ~ +58%로 크게 갈림. <strong>매출만 보면 안 보이는 격차</strong>.</div>
+  </div>
+
+  <div class="big-stat">
+    <div class="label">이 리포트가 풀려는 질문</div>
+    <div class="stat" style="font-size: 32px; line-height: 1.3;">같은 성장률,<br/><span class="accent">다른 현금. 왜?</span></div>
+    <div class="ctx">
+      답: <strong>현금전환주기(Cash Conversion Cycle)</strong>. 매출과 비용 규모가 비슷해도, <strong>재고 회전 기간(DIO), 매출 회수 기간(DSO)과 매입 지급 기간(DPO)을 컨트롤하는 기업과 그렇지 않은 기업</strong>의 12개월 후 현금 잔고는 정반대로 갈린다. 결국 들어오는 돈과 나가는 돈의 절대적인 규모보다, <strong>현금이 회사 안에 머무는 시간을 컨트롤하는 역량</strong>에서 나오는 격차.
+    </div>
+  </div>
+
+</section>
+
+<!-- 04. Part 1 · 그림 -->
+<section class="page">
+  <div class="pagetop"><div class="meta">02 · Part 1 · 그림</div><div class="pageno">04</div></div>
+  <div class="eyebrow">Part 1 · 그림</div>
+  <h2>같은 성장률, 다른 현금 — 100~200% 성장 9개사</h2>
+  <p class="lede">표본 59개사를 매출 YoY 100~200% 구간으로 좁히면 9개사. 매출은 거의 같은 속도로 늘었지만 OCF/매출은 −28%에서 +58%까지 펼쳐짐.</p>
+
+  <div class="hero">
+    <div><div class="label">구간</div><div class="value" style="font-size:24px;">+100~200%</div><div class="delta">YoY 매출 성장</div></div>
+    <div><div class="label">표본</div><div class="value">9<span style="font-size:14px"> 개사</span></div><div class="delta">평균 매출 109억</div></div>
+    <div><div class="label">현금 쌓는 그룹</div><div class="value" style="color: var(--pos);">6</div><div class="delta">OCF +8 ~ +58%</div></div>
+    <div><div class="label">현금 타는 그룹</div><div class="value" style="color: var(--neg);">3</div><div class="delta">OCF −11 ~ −28%</div></div>
+  </div>
+
+  <h3>9개사 — 같은 성장률, 정반대 현금 운명</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>익명 코드</th><th class="num">매출(억)</th><th class="num">YoY 성장</th><th class="num">OCF/매출</th><th>현금 운명</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A1</td><td class="num">128</td><td class="num pos">+112%</td><td class="num pos">+57.9%</td><td><span class="data-table-tag" style="color:var(--pos); font-weight:700;">현금 쌓음</span></td></tr>
+      <tr><td>A2</td><td class="num">158</td><td class="num pos">+100%</td><td class="num pos">+32.7%</td><td><span style="color:var(--pos); font-weight:700;">현금 쌓음</span></td></tr>
+      <tr><td>A3</td><td class="num">95</td><td class="num pos">+160%</td><td class="num pos">+17.4%</td><td><span style="color:var(--pos); font-weight:700;">현금 쌓음</span></td></tr>
+      <tr><td>A4</td><td class="num">145</td><td class="num pos">+152%</td><td class="num pos">+10.6%</td><td><span style="color:var(--pos); font-weight:700;">현금 쌓음</span></td></tr>
+      <tr><td>A5</td><td class="num">107</td><td class="num pos">+161%</td><td class="num pos">+9.2%</td><td><span style="color:var(--pos); font-weight:700;">현금 쌓음</span></td></tr>
+      <tr><td>A6</td><td class="num">55</td><td class="num pos">+159%</td><td class="num pos">+8.3%</td><td><span style="color:var(--pos); font-weight:700;">현금 쌓음</span></td></tr>
+      <tr class="hl"><td>B1</td><td class="num">97</td><td class="num pos">+168%</td><td class="num neg">−11.1%</td><td><span style="color:var(--neg); font-weight:700;">현금 탐</span></td></tr>
+      <tr class="hl"><td>B2</td><td class="num">75</td><td class="num pos">+112%</td><td class="num neg">−20.4%</td><td><span style="color:var(--neg); font-weight:700;">현금 탐</span></td></tr>
+      <tr class="hl"><td>B3</td><td class="num">66</td><td class="num pos">+107%</td><td class="num neg">−27.8%</td><td><span style="color:var(--neg); font-weight:700;">현금 탐</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="label">매출만 보면 안 보이는 격차</div>
+    <div class="text">
+      9개사 모두 매출이 1년 만에 2~3배 성장. 매출만 보면 모두 K-뷰티 호황의 직접 수혜자. <strong>그러나 같은 12개월에 6개사는 현금이 쌓였고 3개사는 탔다</strong>. OCF/매출 격차 최대 86%p. <strong>가파른 성장세, 매출과 비용 규모가 비슷한데 누구는 현금을 쌓고 있고 누구는 현금이 부족한 게 가능한 일인가?</strong> — 다른 어떤 변수가 운명을 갈랐는가? Part 2부터 본격 추적.
+    </div>
+  </div>
+</section>
+
+<!-- 05. Part 2 · CCC 정의 -->
+<section class="page">
+  <div class="pagetop"><div class="meta">03 · Part 2 · 프레임</div><div class="pageno">05</div></div>
+  <div class="eyebrow">Part 2 · 프레임</div>
+  <h2>CCC — 운전자본 관리의 핵심 축</h2>
+  <p class="lede">매출과 비용이 비슷해도 얼마나 빨리 만들어 팔고, 얼마나 빨리 매출을 회수하고, 얼마나 늦게 채무를 지급하냐, 이 세 가지 축에 의해 운명이 갈린다. 그 세 가지를 측정하는 척도가 바로 <strong>현금전환주기(Cash Conversion Cycle)</strong>.</p>
+
+  <div class="ccc-formula">
+    <div class="fname">Cash Conversion Cycle</div>
+    <div class="formula">CCC = DSO <span class="plus">+ DIO</span> <span class="minus">− DPO</span></div>
+    <div class="note">
+      <strong>DSO</strong> = Days Sales Outstanding (매출채권 회수 속도) · <strong>DIO</strong> = Days Inventory Outstanding (재고 회전 일수) · <strong>DPO</strong> = Days Payable Outstanding (매입채무 지급 속도)<br/>
+      CCC가 짧을수록 현금이 회사 안에 오래 머무름. <strong>스타트업이 손댈 수 있는 거의 유일한 변수</strong>.
+    </div>
+  </div>
+
+  <h3>왜 CCC인가 — 화장품 브랜드 입장에서</h3>
+  <p>기업재무는 두 갈래다 — <strong>자본구조 최적화</strong>와 <strong>운전자본 최적화</strong>. 자본구조는 타인자본(부채)과 자기자본(에쿼티)을 어떤 규모와 비율로 조달할지에 대한 문제. <strong>부채는 담보·신용 부족으로, 에쿼티는 VC 시장 위축 + AI/테크 편향으로 사실상 자본 조달을 컨트롤할 수 없다</strong>. 결국 컨트롤 가능한 변수는 운전자본뿐.</p>
+
+  <p>그리고 운전자본, 즉 CCC를 최적화하는 것 안에서도 모든 변수가 동등하게 다뤄지지 않는다. <strong>DIO(재고회전주기)는 모든 화장품 경영자가 매일 치열하게 고민하는 영역</strong> — 브랜드 파워, 제품력, 경영자의 시장 감각이 모두 여기에 모인다. CCC 안에서도 가장 큰 비중을 차지할 가능성이 높다. 모두가 고민하고 있는 영역이지만, 그만큼 단기간에 해결하기 힘든 영역이기도 하다.</p>
+
+  <p>대신 <strong>DSO(매출채권회수주기)와 DPO(매입채무지급주기)는 사각지대 — "시장에서 정해주는 것"이라고 생각해서 애초에 고민하지 않는다</strong>. 그도 그럴 것이, 받을 돈을 빨리 받고, 줄 돈은 늦게 주는 것은 화장품 기업의 경영자 뿐만 아니라 모든 경영자가 원하는 바일 것이다. 그럼에도 그들이 고민하지 않는 이유는 DSO와 DPO는 결국 기업의 협상력에서 나오는데, 그들이 상대하는 거래처가 매입단에서는 콜마, 코스맥스고 매출단에서는 올리브영, 쿠팡이다. 스타트업이 협상력을 갖는 것이 불가능해 보이는 상대들. 본 리포트가 빛을 비추는 영역이 바로 이 사각지대. <strong>CCC에서 컨트롤 할 수 있는 게 DIO 뿐이라고 믿고 열심히 빨리 만들어서 빨리 팔려하는 것에만 정신이 팔려있지만, 사실 가장 쉽게 컨트롤 가능한 변수가 DPO라면?</strong> 현금은 결국 CCC를 최적화하는 곳에 쌓이고, DIO 우위가 없는 회사도 DPO를 건드려서 그 격차를 좁히거나 심지어는 앞설 수도 있다.</p>
+
+  <h3>CCC 세 축의 현장 인식</h3>
+  <table class="data-table">
+    <thead><tr><th>CCC 축</th><th>의미</th><th>현장 인식</th><th>본 리포트</th></tr></thead>
+    <tbody>
+      <tr><td><strong>DIO</strong> (재고 회전)</td><td>재고가 매출로 도는 속도</td><td><strong>이미 매일 치열하게 고민</strong> — 브랜드·제품·경영자 역량의 결과</td><td>측정 범위 밖 (회사 내부 ERP 데이터)</td></tr>
+      <tr class="hl"><td><strong>DSO</strong> (매출채권 회수 속도)</td><td>매출채권 회수 속도</td><td>사각지대 — "시장이 정해준다" 인식</td><td>✓ 측정·분석 (Part 4)</td></tr>
+      <tr class="hl"><td><strong>DPO</strong> (매입채무 지급 속도)</td><td>매입채무 지급 속도</td><td>사각지대 — "시장이 정해준다" 인식</td><td>✓ 측정·분석 (Part 3)</td></tr>
+    </tbody>
+  </table>
+
+</section>
+
+<!-- 06. Part 3 · 급성장 → DPO -->
+<section class="page">
+  <div class="pagetop"><div class="meta">04 · Part 3 · 급성장 DPO</div><div class="pageno">06</div></div>
+  <div class="eyebrow">Part 3 · 급성장 단계 → DPO</div>
+  <h2>단 10일의 지급기간 격차가 현금 운명을 가른다</h2>
+  <p class="lede">매출 YoY 100~200% 9개사의 OEM 결제 기간을 매입세금계산서 발행일과 출금 시점으로 직접 매칭 측정. STACK 평균 <strong>18일</strong> vs BURN 평균 <strong>8일</strong> — 단 10일 격차. 한 사이클로는 작아 보이지만 매입 사이클이 연 20~50회 반복되면서 누적 효과 발생 — 매년 매출의 약 1.9%가 회사 안에 더 머무름.</p>
+
+  <div class="two-col split">
+    <div class="stack">
+      <div class="tag">STACK · 현금 쌓는 6개사</div>
+      <h4>OEM 매입채무 평균 지급기간</h4>
+      <div class="big-num">18일</div>
+      <p>매입세금계산서 발행 후 평균 18일 만에 결제 (표본 5개사 직접 측정). 18일치만큼 매입 결제를 미루면서 그만큼 현금이 회사 안에 더 머무는 시간 확보.</p>
+      <p style="margin-top: 12px;"><strong>매출 100억 기준</strong>: 1년 매입 70억 중 매일 결제 안 된 18일치, <strong>약 3.45억</strong>이 매월 회사 안에 머무름.</p>
+    </div>
+    <div class="burn">
+      <div class="tag">BURN · 현금 타는 3개사</div>
+      <h4>OEM 매입채무 평균 지급기간</h4>
+      <div class="big-num">8일</div>
+      <p>매입세금계산서 발행 후 평균 8일 만에 결제 (표본 3개사 직접 측정). 외상 결제 여유 거의 없음 — 매입이 거의 즉시 현금으로 나감.</p>
+      <p style="margin-top: 12px;"><strong>매출 100억 기준</strong>: 매일 결제 안 된 매입은 8일치, <strong>약 1.53억</strong>만 회사 안에 머무름. STACK 대비 매년 1.92억 적음.</p>
+    </div>
+  </div>
+
+  <h3>5년 매출 성장 시뮬레이션 — 두 그룹의 매입채무 잔액 격차 추이</h3>
+  <div class="chart">
+    <div class="chart-std"><canvas id="chartFloating"></canvas></div>
+    <div class="chart-cap">매출 100억에서 시작해 매년 30% 성장 가정, 매입/매출 70% 유지. 두 그룹의 매년 평균 매입채무 잔액 추이. <strong>STACK 그룹의 잔액이 BURN보다 매년 더 크고, 매출 성장에 따라 절대 격차도 점점 벌어짐</strong> — 5년 후 약 7억까지 확대.</div>
+  </div>
+
+  <h3>두 그룹의 직접 비교 — 매출 회수(DSO)는 같은데 지급기간(DPO)에서 갈림</h3>
+  <table class="data-table">
+    <thead><tr><th>지표</th><th class="num stack">STACK (6개사)</th><th class="num burn">BURN (3개사)</th><th>격차</th></tr></thead>
+    <tbody>
+      <tr><td>YoY 성장 (평균)</td><td class="num">+142%</td><td class="num">+129%</td><td>거의 같음 — 통제 변수</td></tr>
+      <tr><td>매출 규모 평균</td><td class="num">115억</td><td class="num">79억</td><td>비슷한 100억대 구간</td></tr>
+      <tr><td>광고비 비중 (평균)</td><td class="num">7~9%</td><td class="num">5~12%</td><td>차이 미미</td></tr>
+      <tr><td>인건비 비중 (평균)</td><td class="num">7~12%</td><td class="num">9~14%</td><td>차이 미미</td></tr>
+      <tr><td>매출 회수 균등성 (DSO 근사 CV)</td><td class="num">0.51</td><td class="num">0.59</td><td>거의 같음</td></tr>
+      <tr class="hl"><td><strong>매입채무 평균 지급기간 (DPO 직접 측정)</strong></td><td class="num stack">18일</td><td class="num burn">8일</td><td><strong>10일 격차</strong></td></tr>
+      <tr class="hl"><td>OCF / 매출 (평균)</td><td class="num pos">+22.7%</td><td class="num neg">−19.8%</td><td>42.5%p 격차</td></tr>
+    </tbody>
+  </table>
+
+  <div class="big-stat pos">
+    <div class="label">급성장 단계의 사각지대 변수</div>
+    <div class="stat">DPO <span class="accent">10일</span> × 누적</div>
+    <div class="ctx">
+      한 번의 10일은 작아 보인다. 그러나 화장품 회사의 매입 결제는 1년에 수십 번 반복된다. 매번 발생하는 10일의 차이가 누적되면 매출 100억대 회사 기준 매년 약 <strong>2억</strong>, 500억대라면 매년 약 <strong>10억</strong>의 현금이 STACK 그룹의 회사 안에 더 오래 머무는 효과. 화장품 산업 평균 순이익률 5~10% 기준으로 보면 결코 작은 사이즈가 아니다. <strong>결국 현금 잔고를 가르는 건 큰 한 방이 아니라, 매일 반복되는 작은 시점 차이를 컨트롤하는 역량이다.</strong>
+    </div>
+  </div>
+
+  <h3>DPO 10일 차이가 이 정도 임팩트라면, 만약 30·60·90일 이상의 차이를 낼 수 있다면?</h3>
+  <p>본 리포트가 측정한 10일은 같은 산업 안에서 실제로 관찰된 격차. 같은 산수로 만약 이 격차가 30일·60일·90일까지 벌어진다면 회사 안에 머무는 현금이 어떻게 변할지 가설적으로 본 시나리오.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>매입채무 평균 지급기간</th>
+        <th class="num">매출 100억 회사</th>
+        <th class="num">매출 500억 회사</th>
+        <th class="num">매출 1,000억 회사</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>10일 (현재 STACK vs BURN 격차)</td><td class="num">1.9억 (1.9%)</td><td class="num">9.6억</td><td class="num">19.2억</td></tr>
+      <tr><td>30일</td><td class="num">5.8억 (5.8%)</td><td class="num">28.8억</td><td class="num">57.5억</td></tr>
+      <tr class="hl"><td>60일</td><td class="num">11.5억 (11.5%)</td><td class="num">57.5억</td><td class="num">115억</td></tr>
+      <tr class="hl"><td>90일</td><td class="num">17.3억 (17.3%)</td><td class="num">86.3억</td><td class="num">172.6억</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="label">DPO 관리의 임팩트</div>
+    <div class="text">
+      10일이 매출의 1.9%면, 90일은 17.3%. 매출 1,000억 회사 기준 매년 약 <strong>173억의 현금</strong>이 회사 안에 머무는 효과. <strong>한 사이클의 시점 차이가 누적되면 어떤 규모의 현금 잔고 격차를 만드는지 보여주고 있다 — DPO 관리는 작은 변수가 아니라 운전자본 운영의 핵심 축이다.</strong>
+    </div>
+  </div>
+
+</section>
+
+<!-- 07. Part 3 사례 -->
+<section class="page">
+  <div class="pagetop"><div class="meta">05 · Part 3 사례</div><div class="pageno">07</div></div>
+  <div class="eyebrow">Part 3 · 익명 사례</div>
+  <h2>매출 50~60억대, 같은 광고·인건비, 다른 지급기간 — 36일 격차의 결과</h2>
+  <p class="lede">매출 규모(55억 vs 66억), 광고비 비중(12.5% vs 11.9%), 인건비 비중(15.6% vs 13.2%)이 거의 같은 STACK 1개사 vs BURN 1개사. 그러나 OEM 결제 평균 기간이 <strong>43.9일 vs 7.3일 — 36일 격차</strong>. 12개월 후 OCF는 36%p 격차로 갈림.</p>
+
+  <div class="compare-row" style="border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-top: 20px;">
+    <div class="stack-side">
+      <div class="label-small">STACK 사례</div>
+      <div class="v" style="font-size: 24px;">A6 (매출 55억)</div>
+    </div>
+    <div class="axis">vs</div>
+    <div class="burn-side">
+      <div class="label-small">BURN 사례</div>
+      <div class="v" style="font-size: 24px;">B3 (매출 66억)</div>
+    </div>
+  </div>
+
+  <div class="compare-row">
+    <div class="stack-side"><div class="label-small">YoY 매출 성장</div><div class="v">+159%</div></div>
+    <div class="axis">매출 성장</div>
+    <div class="burn-side"><div class="label-small">YoY 매출 성장</div><div class="v">+107%</div></div>
+  </div>
+  <div class="compare-row">
+    <div class="stack-side"><div class="label-small">광고비/매출</div><div class="v">12.5%</div></div>
+    <div class="axis">광고</div>
+    <div class="burn-side"><div class="label-small">광고비/매출</div><div class="v">11.9%</div></div>
+  </div>
+  <div class="compare-row">
+    <div class="stack-side"><div class="label-small">인건비/매출</div><div class="v">15.6%</div></div>
+    <div class="axis">인건비</div>
+    <div class="burn-side"><div class="label-small">인건비/매출</div><div class="v">13.2%</div></div>
+  </div>
+  <div class="compare-row" style="background: var(--accent-soft); padding: 18px 0;">
+    <div class="stack-side" style="padding-left: 12px;"><div class="label-small">OEM 매입채무 평균 지급기간 (DPO 직접)</div><div class="v" style="font-size: 28px;">43.9일</div></div>
+    <div class="axis" style="font-weight: 800; color: var(--accent);">결정 변수</div>
+    <div class="burn-side" style="padding-right: 12px;"><div class="label-small">OEM 매입채무 평균 지급기간 (DPO 직접)</div><div class="v" style="font-size: 28px;">7.3일</div></div>
+  </div>
+  <div class="compare-row" style="border-top: 1px solid var(--ink); padding-top: 18px;">
+    <div class="stack-side"><div class="label-small">OCF / 매출</div><div class="v" style="font-size: 26px;">+8.3%</div></div>
+    <div class="axis">결과</div>
+    <div class="burn-side"><div class="label-small">OCF / 매출</div><div class="v" style="font-size: 26px;">−27.8%</div></div>
+  </div>
+
+  <h3>두 회사의 차이는 어디서 왔나</h3>
+  <ul class="bullets">
+    <li><strong>매출 규모 비슷</strong> (55억 vs 66억) — 매출 차이 11억으로 fair 비교</li>
+    <li><strong>광고비·인건비 비중 거의 동일</strong> (광고 12.5% vs 11.9%, 인건 15.6% vs 13.2%) — 비용 구조가 비슷한 회사들</li>
+    <li><strong>매출 성장률 둘 다 100%+</strong> (+159% vs +107%) — 같은 급성장 단계</li>
+    <li style="background: var(--accent-soft); padding: 8px; border-radius: 4px;"><strong>결정 변수 = OEM 매입채무 평균 지급기간 36일 격차</strong> — A6는 OEM 매입세금계산서 발행 후 평균 43.9일 만에 결제 (외상 결제 적극 활용). B3는 평균 7.3일 만에 결제 (외상 결제 거의 없음). 같은 매출, 같은 광고, 같은 인건비인데 지급기간 36일 차이가 OCF 36%p 격차를 만듦.</li>
+  </ul>
+
+  <div class="callout">
+    <div class="label">이 두 회사 사이의 한 줄</div>
+    <div class="text">
+      매출 50~60억대 화장품 브랜드 두 곳. 광고도 인건비도 비슷하게 쓰는데 — <strong>한 곳은 OEM 결제를 43일 늦추고 다른 곳은 7일 만에 결제한다. 그 36일의 격차가 매년 매입 사이클마다 누적되어 OCF +8% vs −28%로 갈렸다</strong>. 광고도 인건비도 아니다 — 매입지급주기 단 하나.
+    </div>
+  </div>
+</section>
+
+<!-- 08. Part 4 · 정체 → DSO + 카드 -->
+<section class="page">
+  <div class="pagetop"><div class="meta">06 · Part 4 · 정체 DSO</div><div class="pageno">08</div></div>
+  <div class="eyebrow">Part 4 · 정체 단계 → DSO + 카드 활용</div>
+  <h2>정체 단계 — 매출 안정성과 카드 활용의 격차</h2>
+  <p class="lede">매출 YoY 0~20% 구간 11개사. 같은 정체 단계인데 OCF는 +21%에서 −49%까지 펼쳐짐. 급성장 단계와 같은 매입지급주기(DPO) 게임이지만 방식이 다름 — OEM 거래의 외상 협상이 아니라 <strong>카드를 통한 비용 이연으로 DPO를 늘리고</strong>, 거기에 <strong>매출 안정성</strong>이 더해진다.</p>
+
+  <div class="two-col split">
+    <div class="stack">
+      <div class="tag">STACK · 6개사 (OCF +3 ~ +21%)</div>
+      <h4>매출 회수 균등 + 카드 적극 활용</h4>
+      <table>
+        <tr><td>매출 안정성 (CV, 낮을수록 안정)</td><td>0.30</td></tr>
+        <tr><td>카드 사용 비중</td><td>14.3%</td></tr>
+        <tr><td>매입 중 즉시 결제 비중</td><td>19%</td></tr>
+      </table>
+      <p style="margin-top: 14px;">매출 회수가 매월 균등(낮은 CV), 카드 결제를 적극 활용해서 매입 결제 유예 자동 확보. 정체 중에도 현금 적립.</p>
+    </div>
+    <div class="burn">
+      <div class="tag">BURN · 5개사 (OCF −8 ~ −49%)</div>
+      <h4>매출 회수 들쭉날쭉 + 카드 활용 미미</h4>
+      <table>
+        <tr><td>매출 안정성 (CV, 낮을수록 안정)</td><td>0.63</td></tr>
+        <tr><td>카드 사용 비중</td><td>5.3%</td></tr>
+        <tr><td>매입 중 즉시 결제 비중</td><td>19%</td></tr>
+      </table>
+      <p style="margin-top: 14px;">매출이 들쭉날쭉(높은 CV), 카드 활용 미미. 매입 비중은 STACK과 비슷하지만 카드로 DPO를 늘리지 못함. 정체 + 현금 압박.</p>
+    </div>
+  </div>
+
+  <h3>두 그룹의 결정적 차이 — 두 가지 변수</h3>
+
+  <table class="data-table">
+    <thead><tr><th>지표</th><th class="num stack">STACK (6개사)</th><th class="num burn">BURN (5개사)</th><th>격차</th></tr></thead>
+    <tbody>
+      <tr><td>YoY 성장 (평균)</td><td class="num">+8%</td><td class="num">+5%</td><td>거의 같음 — 통제 변수</td></tr>
+      <tr><td>매입 중 즉시 결제 비중 (DPO 근사)</td><td class="num">19%</td><td class="num">19%</td><td>차이 없음</td></tr>
+      <tr class="hl"><td><strong>매출 안정성 (월별 CV, 낮을수록 안정)</strong></td><td class="num stack">0.30</td><td class="num burn">0.63</td><td><strong>2배 격차</strong></td></tr>
+      <tr class="hl"><td><strong>카드 사용 비중</strong></td><td class="num stack">14.3%</td><td class="num burn">5.3%</td><td><strong>3배 격차</strong></td></tr>
+      <tr><td>OCF / 매출 (평균)</td><td class="num pos">+10.7%</td><td class="num neg">−20.7%</td><td>31.4%p 격차</td></tr>
+    </tbody>
+  </table>
+
+  <div class="big-stat">
+    <div class="label">정체기, 또 다른 변수</div>
+    <div class="stat" style="font-size: 30px;">안정된 매출 구조 <span class="accent">+</span> 결제 시점 컨트롤</div>
+    <div class="ctx">
+      정체기에 STACK 그룹이 한 일도 결국 운전자본 사이클을 컨트롤한 것 — 다만 방식이 다르다. 급성장기에는 매입세금계산서가 발행되는 OEM 거래의 외상 조건으로 자연스럽게 매입지급주기(DPO)를 늘렸다면, <strong>정체기에는 광고비·임차료 같은 매월 즉시 빠지는 비용을 법인카드로 결제해 DPO를 다른 경로로 늘렸다</strong>. 거기에 <strong>한 번의 시즌·채널 입점·인플루언서 협업으로 만든 단발성 매출이 아니라, 매월 안정적으로 들어오는 매출 구조로 매출 회수 사이클(DSO 영역)도 함께 안정화</strong>한 것이 같은 정체 위에서도 현금이 쌓인 두 회사의 공통점.
+    </div>
+  </div>
+</section>
+
+<!-- 09. Part 4 사례 -->
+<section class="page">
+  <div class="pagetop"><div class="meta">07 · Part 4 사례</div><div class="pageno">09</div></div>
+  <div class="eyebrow">Part 4 · 익명 사례</div>
+  <h2>같은 매출 26억대, 같은 정체, 다른 결제 방식 — 두 변수 격차</h2>
+  <p class="lede">매출 YoY 0~20% 정체 구간에서 매출 규모가 정확히 같은(26억대) STACK 1개사와 BURN 1개사를 비교. 두 회사 모두 매출 정체. 그러나 <strong>카드 활용 3배 + 매출 안정성 2.6배</strong> 격차 — 두 변수가 동시에 작동해서 OCF 18%p 갈림.</p>
+
+  <div class="compare-row" style="border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-top: 20px;">
+    <div class="stack-side">
+      <div class="label-small">STACK 사례</div>
+      <div class="v" style="font-size: 24px;">C1 (매출 26억대)</div>
+    </div>
+    <div class="axis">vs</div>
+    <div class="burn-side">
+      <div class="label-small">BURN 사례</div>
+      <div class="v" style="font-size: 24px;">D1 (매출 26억대)</div>
+    </div>
+  </div>
+
+  <div class="compare-row">
+    <div class="stack-side"><div class="label-small">YoY 매출 성장</div><div class="v">+4%</div></div>
+    <div class="axis">매출 성장</div>
+    <div class="burn-side"><div class="label-small">YoY 매출 성장</div><div class="v">+1%</div></div>
+  </div>
+  <div class="compare-row" style="background: var(--accent-soft); padding: 18px 0;">
+    <div class="stack-side" style="padding-left: 12px;"><div class="label-small">카드 사용 / 매출</div><div class="v" style="font-size: 28px;">23.8%</div></div>
+    <div class="axis" style="font-weight: 800; color: var(--accent);">결정 변수 1</div>
+    <div class="burn-side" style="padding-right: 12px;"><div class="label-small">카드 사용 / 매출</div><div class="v" style="font-size: 28px;">7.6%</div></div>
+  </div>
+  <div class="compare-row" style="background: var(--accent-soft); padding: 18px 0;">
+    <div class="stack-side" style="padding-left: 12px;"><div class="label-small">매출 안정성 (월별 CV)</div><div class="v" style="font-size: 28px;">0.21</div></div>
+    <div class="axis" style="font-weight: 800; color: var(--accent);">결정 변수 2</div>
+    <div class="burn-side" style="padding-right: 12px;"><div class="label-small">매출 안정성 (월별 CV)</div><div class="v" style="font-size: 28px;">0.55</div></div>
+  </div>
+  <div class="compare-row" style="border-top: 1px solid var(--ink); padding-top: 18px;">
+    <div class="stack-side"><div class="label-small">OCF / 매출</div><div class="v" style="font-size: 26px;">+7.7%</div></div>
+    <div class="axis">결과</div>
+    <div class="burn-side"><div class="label-small">OCF / 매출</div><div class="v" style="font-size: 26px;">−10.3%</div></div>
+  </div>
+
+  <h3>두 회사 비교의 풀이</h3>
+  <ul class="bullets">
+    <li><strong>매출 규모·성장률 거의 동일</strong> — 둘 다 26억대, 정체. 통제 변수 확보</li>
+    <li><strong>카드 활용 3배 격차</strong> — C1은 매출 대비 카드 사용 23.8%. 매입의 상당 부분을 카드로 결제해 자동 DPO 확보(카드 청구일까지 45~60일 결제 유예). D1은 7.6%로 카드 활용 제한적</li>
+    <li><strong>매출 안정성 2.6배 격차</strong> — C1은 CV 0.21로 매월 매출이 균등하게 들어옴. D1은 CV 0.55로 들쭉날쭉. 정체기에 매출이 들쭉날쭉하면 현금 사이클 부담 누적</li>
+    <li><strong>현금 격차 18%p</strong> — 정체 중에도 두 변수(카드 활용 + 매출 안정성) 동시 작동으로 OCF +7.7% 흑자 vs −10.3% 적자</li>
+  </ul>
+
+  <div class="callout">
+    <div class="label">이 두 회사 사이의 한 줄</div>
+    <div class="text">
+      정체 중에 매출을 갑자기 늘릴 변수는 없다. 그러나 <strong>카드로 매입 결제를 늦추는 변수, 매출 회수를 균등하게 만드는 변수 — 둘 다 어느 시점이든 손에 잡힌다</strong>. 같은 26억대 정체 회사 두 곳 중, 두 변수를 동시에 작동시킨 C1과 둘 다 안 건드린 D1의 12개월 후 결과는 OCF 18%p 격차.
+    </div>
+  </div>
+</section>
+
+<!-- 10. 요약 -->
+<section class="page">
+  <div class="pagetop"><div class="meta">08 · 요약</div><div class="pageno">10</div></div>
+  <div class="eyebrow">요약 — 한 페이지로</div>
+  <h2>같은 성장, 갈린 현금. 그 격차는 CCC에서 온다.</h2>
+
+  <div class="thesis">
+    <div class="label">단 하나의 메시지</div>
+    <div class="text">
+      매출 성장률이 같아도 현금은 갈린다. 그 격차는 매출의 절대 규모도, 광고비도 아닌 — <strong>현금전환주기(CCC) 최적화</strong>에서 온다. 결국 현금이 회사 안에 머무는 시간을 컨트롤하는 역량의 차이.
+    </div>
+  </div>
+
+  <h3>단계별 결정 변수</h3>
+  <table class="data-table">
+    <thead><tr><th>단계</th><th class="num">매출 YoY</th><th>결정 변수</th><th>점검 질문</th></tr></thead>
+    <tbody>
+      <tr><td><strong>급성장</strong></td><td class="num pos">+100% 이상</td><td>OEM 매입채무 평균 지급기간 (DPO 직접)</td><td>주요 OEM 거래처(코스맥스·콜마·코스메카) 결제 평균 며칠? STACK 18일 vs BURN 8일</td></tr>
+      <tr><td><strong>정체</strong></td><td class="num">0~20%</td><td>카드를 통한 DPO 확장 + 매출 안정성</td><td>매출 대비 법인카드 결제 비중은? 매월 매출이 단발성인가 안정적인가?</td></tr>
+      <tr><td><strong>역성장</strong></td><td class="num neg">음수</td><td>매출·제품·채널 재설계가 1차 (카드 활용은 보조)</td><td>매월 즉시 빠지는 광고비·임차료 중 카드 결제 가능 비중?</td></tr>
+    </tbody>
+  </table>
+
+  <h3>본 리포트가 안 다룬 것들</h3>
+  <p>CCC의 세 축 중 <strong>재고회전주기(DIO)</strong>는 측정 범위 밖 — 브랜드·제품·경영자 역량 영역이라 외부에서 처방하기 어렵다. <strong>거래처 집중도</strong>(DPO 근본 원인)와 <strong>단계 전환 시점</strong>도 본 호의 범위 밖. 시리즈 후속에서 다룬다. <strong>측정 못 한 걸 측정한 척하지 않는다.</strong></p>
+
+  <div class="callout">
+    <div class="label">한 줄로</div>
+    <div class="text">
+      <strong>현금 잔고를 가르는 건 큰 한 방이 아니라, 매일 반복되는 작은 시점 차이를 컨트롤하는 역량이다.</strong> 우리 회사 매출 성장률을 보고, 그 단계의 결정 변수를 점검하라 — 그게 다음 12개월 현금 운명의 시작점.
+    </div>
+  </div>
+</section>
+
+<!-- 11. 왜 고위드만 -->
+<section class="page">
+  <div class="pagetop"><div class="meta">09 · 왜 고위드만</div><div class="pageno">11</div></div>
+  <div class="eyebrow">데이터의 차별성</div>
+  <h2>왜 고위드만 이 분석을 만들 수 있는가</h2>
+  <p class="lede">본 리포트의 모든 발견 — 같은 성장률 안의 현금 분기, DPO 직접 측정 격차, 매출 안정성 격차, 카드 활용 격차 — 은 외부에서 가용한 산업 평균/지수/지표로는 만들 수 없는 분석.</p>
+
+  <h3>본 리포트에 필요한 데이터 조건</h3>
+  <table class="data-table">
+    <tbody>
+      <tr><td><strong>1. 회사 단위 거래 데이터</strong></td><td>매월 매출 입금 / 매입 결제 / 카드 사용을 회사 단위로 시계열 추적 가능해야 함</td></tr>
+      <tr><td><strong>2. 현금 기준 (발생주의 아님)</strong></td><td>회계장부의 영업이익이 아닌 실제 현금 입출금 시점이 보여야 DPO 측정 가능</td></tr>
+      <tr><td><strong>3. 매입세금계산서 데이터</strong></td><td>매입세금계산서 발행일과 결제 시점의 차이를 매칭해 DPO 직접 측정에 필수</td></tr>
+      <tr><td><strong>4. 카드 사용 데이터</strong></td><td>법인카드 결제를 매입·비용에 활용하는 비중을 정확히 측정 가능해야 함</td></tr>
+      <tr><td><strong>5. 동질 표본 (화장품 D2C)</strong></td><td>같은 산업 안에서 비교해야 의미 — 고위드 포트폴리오는 59개사 단일 데이터 위에</td></tr>
+    </tbody>
+  </table>
+
+  <h3>외부 데이터로는 안 만들어지는 이유</h3>
+  <ul class="bullets">
+    <li><strong>KITA·증권사·Trass 등 산업 통계</strong>: 총합/평균만. 개별 회사의 CCC 분해 못 함.</li>
+    <li><strong>회사 재무공시 (DART)</strong>: 연 단위 + 발생주의. 월 단위 현금 흐름 시계열 분석 불가</li>
+    <li><strong>광고 플랫폼 (Meta·Google·Naver)</strong>: 광고비만. 매출 회수/매입 결제와의 동시 관계 못 봄</li>
+    <li><strong>컨설팅 리포트</strong>: 사후 진단. 회사 단위 운전자본 사이클 데이터 없음</li>
+  </ul>
+
+  <div class="big-stat pos">
+    <div class="label">고위드 데이터의 고유성</div>
+    <div class="stat"><span class="accent">59개사 × 거래 단위 × 12개월</span></div>
+    <div class="ctx">
+      한국에서 잘 나가는 코스메틱 스타트업들의 거래 단위 현금 흐름을 단일 데이터 위에서 추적 가능한 곳은 <strong>현금 흐름 + 카드 + 세금계산서를 모두 보는 핀테크 인프라뿐</strong>. 이 인프라가 본 리포트의 가장 큰 차별성.
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="label">한 줄</div>
+    <div class="text">
+      <strong>본 리포트는 컨설팅사가 못 만들고, 광고 플랫폼이 못 만들고, 정부 통계가 못 만든다</strong>. 회사 단위 현금 거래 + 매입세금계산서 + 카드 데이터가 단일 데이터 위에 있는 핀테크 인프라만 만들 수 있는 분석. 시리즈 12개월 모두 이 인프라 위에서 새 차원의 분석을 진행.
+    </div>
+  </div>
+</section>
+
+<!-- 12. 시리즈 -->
+<section class="page">
+  <div class="pagetop"><div class="meta">10 · 다음 12개월</div><div class="pageno">12</div></div>
+  <div class="eyebrow">시리즈 예고</div>
+  <h2>다음 12개월의 심층 분석</h2>
+  <p class="lede">시리즈 0호(이 리포트)는 같은 성장률 안의 현금 분기를 두 단계로 본 개관. 다음 12개월은 각 변수와 단계를 한 호씩 깊이 다룸.</p>
+
+  <div class="series-grid">
+    <div class="series-card">
+      <div class="month">1호 · 2026-06</div>
+      <h4>임계 통과 9개사의 6개월 전 상세</h4>
+      <p>매출 50억 임계를 통과한 9개사의 월 단위 행동 — 어느 달에 매입 비중·카드 활용이 어떻게 달라졌나. 시간 흐름에 따른 종단 분석.</p>
+    </div>
+    <div class="series-card">
+      <div class="month">2호 · 2026-07</div>
+      <h4>200%+ 하이퍼 성장 — 7개사 사례 심층 분석</h4>
+      <p>OCF 분산이 가장 큰 구간. 단일 변수로 안 묶이는 이 그룹의 사례별 패턴.</p>
+    </div>
+    <div class="series-card">
+      <div class="month">3호 · 2026-08</div>
+      <h4>매입 결제 사이클 — 전체 거래처 확장</h4>
+      <p>본 리포트의 DPO 직접 측정을 주요 OEM 한정에서 모든 거래처로 확장. 거래처별 결제 일수 분포와 회사별 패턴.</p>
+    </div>
+    <div class="series-card">
+      <div class="month">4호 · 2026-09</div>
+      <h4>20~100% 성장기 — 중간 단계의 변수</h4>
+      <p>100% 이상도, 정체도 아닌 전환 구간. DPO와 매출 안정성 중 어느 쪽이 결정 변수인가.</p>
+    </div>
+    <div class="series-card">
+      <div class="month">5호 · 2026-10</div>
+      <h4>거래처 분산 vs 단일 의존</h4>
+      <p>DPO의 근본 원인 — 상위 1~3개 거래처 의존도가 매입 협상력에 미치는 영향.</p>
+    </div>
+    <div class="series-card">
+      <div class="month">6호 · 2026-11</div>
+      <h4>정체기 → 현금 적전 진입의 사전 신호</h4>
+      <p>정체 + 현금 잉여(Q3)에서 정체 + 현금 압박(Q4)로 이동한 회사들의 직전 6개월.</p>
+    </div>
+    <div class="series-card">
+      <div class="month">7호 · 2026-12</div>
+      <h4>글로벌 진출의 현금 적전 위험</h4>
+      <p>해외 결제 비중이 늘기 시작한 회사의 운전자본 사이클. 글로벌 진출 = 단기 적전 일반적인가?</p>
+    </div>
+    <div class="series-card">
+      <div class="month">8호 · 2027-01</div>
+      <h4>이탈/폐업 회사의 마지막 6개월</h4>
+      <p>역성장 → 폐업 트랙의 마지막 신호. 위험의 가장 강한 조기 경보.</p>
+    </div>
+    <div class="series-card">
+      <div class="month">9호 · 2027-02</div>
+      <h4>카테고리별 CCC 분포</h4>
+      <p>색조 vs 기초 vs 헤어 vs 향수. CCC 세 축(DSO·DIO·DPO)이 카테고리마다 어떻게 다른가 — 카테고리 특성이 만드는 운전자본 사이클의 구조적 차이.</p>
+    </div>
+    <div class="series-card">
+      <div class="month">10호 · 2027-03</div>
+      <h4>카드 활용의 ROI 임계</h4>
+      <p>법인카드 사용 비중과 OCF의 관계. 카드 활용으로 만들 수 있는 DPO 결제 유예의 최대 가치는?</p>
+    </div>
+    <div class="series-card">
+      <div class="month">11호 · 2027-04</div>
+      <h4>현금 흑전 이후의 12개월</h4>
+      <p>현금 흑전한 회사들이 그 다음 12개월에 무엇을 했나. 흑전 유지 vs 다시 적전.</p>
+    </div>
+    <div class="series-card">
+      <div class="month">12호 · 2027-05</div>
+      <h4>연간 회고 + 주장 검증</h4>
+      <p>"같은 성장률 안의 현금 분기" 주장이 새 12개월 데이터에서도 유효한지 검증.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13. 부록 -->
+<section class="page">
+  <div class="pagetop"><div class="meta">11 · 부록</div><div class="pageno">13</div></div>
+  <div class="eyebrow">방법론</div>
+  <h2>데이터 정의와 산정 방식</h2>
+  <p class="lede">분석에 쓰인 모든 수치의 정의를 명시.</p>
+
+  <h3>표본 — 59개사</h3>
+  <p>화장품/뷰티 D2C·브랜드 운영. 화장품 OEM/ODM 전용 제조사, 미용 플랫폼·SaaS, 메디컬뷰티, 이너뷰티/건기식은 제외.</p>
+
+  <h3>표본 도출 — 3단계</h3>
+  <ul class="bullets">
+    <li><strong>1단계 모집단 (165개사)</strong>: KSIC 화장품 제조/소매 코드 + 화장품/뷰티 키워드 매칭</li>
+    <li><strong>2단계 코호트 (67개사)</strong>: 사람이 직접 검증해 화장품 메인 비즈니스만 남김</li>
+    <li><strong>3단계 표본 (59개사)</strong>: 4개 게이트 통과 (계좌연동 / 12개월 영업출금 ≥ 1억 / 12개월 매출입금 ≥ 1억 / 비고위드카드 비중 ≤ 영업출금의 30%)</li>
+  </ul>
+
+  <h3>성장률 매칭 그룹</h3>
+  <ul class="bullets">
+    <li><strong>Part 3 표본 (100~200% 성장)</strong>: 9개사 (STACK 6 / BURN 3)</li>
+    <li><strong>Part 4 표본 (0~20% 성장)</strong>: 11개사 (STACK 6 / BURN 5)</li>
+    <li>STACK = OCF/매출 ≥ 0, BURN = OCF/매출 &lt; 0</li>
+  </ul>
+
+  <h3>분석 기간</h3>
+  <p>2025년 5월 1일 ~ 2026년 4월 30일 (12개월). 전년도(2024-05 ~ 2025-04) 매출과 비교해 YoY 성장률 산출.</p>
+
+  <h3>CCC 측정 방식</h3>
+  <ul class="bullets">
+    <li><strong>DPO 직접 측정 (Part 3 핵심 지표)</strong> = OEM 매입세금계산서 발행일과 같은 거래처로 출금된 시점의 기간 차이. 거래처 이름 매칭으로 페어링 (코스맥스·콜마·씨엔에프·코스메카·성원제약·에이치이엠파마 등 주요 OEM 키워드). 발행 이후 180일 내 첫 결제 시점으로 산출. STACK 평균 18일(표본 5개사) vs BURN 평균 8일(표본 3개사). <strong>장점</strong>: DPO 정의 직접 측정. <strong>한계</strong>: OEM 한정 (다른 거래처 미측정), 부분 결제/합산 결제 노이즈 일부 포함, BURN 표본 3개사로 작음.</li>
+    <li><strong>DPO 간접 지표 (보조)</strong> = 100 − (매입세금계산서 공급가액 / 영업 출금) × 100. 매입 중 세금계산서가 발행되지 않고 즉시 결제되는 매입(인건비·광고비·임차 등)의 비중. <strong>장점</strong>: 전체 영업 출금 기준 측정 (표본 큼). <strong>한계</strong>: 진짜 DPO 아니라 비용 비중과 외상 결제 시점의 합성 신호. Part 4(정체기)에서만 보조 활용.</li>
+    <li><strong>매출 안정성 지표 (월별 CV)</strong> = 월별 매출 입금의 변동계수 = 표준편차 / 평균. 낮을수록 매출이 매월 균등하게 들어옴. 본 지표는 진짜 DSO(매출 발생 후 회수까지 일수)의 직접 측정이 아니라 매출 시점의 균등성을 본다. 정체기 분석(Part 4)에서 "한 번의 시즌·채널 입점에 의존한 단발성 매출 vs 매월 안정적 매출 구조"의 차이를 측정하는 데 활용.</li>
+    <li><strong>카드 활용 비중</strong> = 법인카드 결제 출금 / 매출. 카드 결제는 평균 45~60일 결제 유예를 자동 생성 — 즉시 결제 비용을 외상 결제로 전환하는 변수.</li>
+  </ul>
+
+  <h3>한계와 주의점</h3>
+  <ul class="bullets">
+    <li><strong>표본이 작음</strong>: Part 3 비교 표본 9개사 (STACK 6 / BURN 3), Part 4 비교 표본 11개사 (STACK 6 / BURN 5). DPO 직접 측정은 그중 STACK 5개사 / BURN 3개사. 평균 패턴을 보지만 통계적 검정은 약함 — 사례 중심 해석.</li>
+    <li><strong>부분 CCC</strong>: CCC = DSO + DIO − DPO 중 본 리포트는 DPO만 직접 측정. 매출 안정성은 매출 시점 균등성 지표이지 진짜 DSO 아님. 재고회전주기(DIO)도 측정 범위 밖. 완전한 CCC 분석은 회사 내부 데이터(ERP·WMS·매출채권)와 결합 필요.</li>
+    <li><strong>DPO 측정의 한계</strong>: 직접 측정은 OEM 한정 (코스맥스·콜마·성원제약 등 주요 거래처). 회사의 모든 매입세금계산서 결제 시점 차이 종합 측정은 시리즈 3호에서. 본 호의 18일 vs 8일은 OEM에 한정한 신호 — 다만 OEM이 화장품 D2C 회사 매입의 대부분을 차지하므로 대표성 합리적.</li>
+    <li><strong>표본 자체가 고위드 포트폴리오 + 게이트 통과</strong>: 산업 무작위 표본 아님. K-뷰티 산업 전반 일반화는 한계.</li>
+    <li><strong>사례는 모두 익명</strong>: 매출/광고 수치는 식별 가능성 줄이려고 일부 라운딩.</li>
+  </ul>
+
+  <h3>회계 기준 — 현금주의</h3>
+  <p>모든 수치는 <strong>현금 기준</strong>. 매출 = 실제 회수된 입금, 비용 = 실제 지출된 출금. 회계장부의 발생주의 손익계산서와 다를 수 있음.</p>
+
+  <div class="footer-note">
+    문의 / 데이터 정의 추가 설명 / 다음 미팅 일정 — 담당 AM에게 직접 회신.
+  </div>
+</section>
+
+<script>
+Chart.defaults.font.family = "'Pretendard', sans-serif";
+Chart.defaults.color = '#404040';
+Chart.defaults.font.size = 12;
+
+const accent = '#8b1e3f';
+const muted = '#a8a29e';
+const line = '#e7e5e4';
+const pos = '#166534';
+const neg = '#991b1b';
+
+// Part 3: 5년 매출 성장 시뮬레이션 — 두 그룹의 매입채무 잔액 추이 (라인)
+// 매출 100억 → 매년 +30% 성장 → 매입/매출 70% 가정
+// 매입채무 잔액 = 매입 × DPO/365
+// Year 0~5: 매출 100, 130, 169, 220, 286, 371
+// 매입 (70%):     70, 91, 118.3, 154, 200, 260
+// STACK (18일): 3.45, 4.49, 5.83, 7.59, 9.86, 12.82
+// BURN (8일):   1.53, 2.00, 2.59, 3.37, 4.38, 5.70
+// 격차:         1.92, 2.49, 3.24, 4.22, 5.48, 7.12
+new Chart(document.getElementById('chartFloating'), {
+  type: 'line',
+  data: {
+    labels: ['1년차', '2년차', '3년차', '4년차', '5년차'],
+    datasets: [
+      {
+        label: 'STACK (지급기간 18일) 매입채무 잔액',
+        data: [3.45, 4.49, 5.83, 7.59, 9.86],
+        borderColor: pos,
+        backgroundColor: 'rgba(22, 101, 52, 0.08)',
+        borderWidth: 2.5,
+        pointRadius: 5,
+        pointBackgroundColor: pos,
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        fill: false,
+        tension: 0.2
+      },
+      {
+        label: 'BURN (지급기간 8일) 매입채무 잔액',
+        data: [1.53, 2.00, 2.59, 3.37, 4.38],
+        borderColor: neg,
+        backgroundColor: 'rgba(153, 27, 27, 0.08)',
+        borderWidth: 2.5,
+        pointRadius: 5,
+        pointBackgroundColor: neg,
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        fill: false,
+        tension: 0.2
+      },
+      {
+        label: '격차 (STACK − BURN)',
+        data: [1.92, 2.49, 3.24, 4.22, 5.48],
+        borderColor: accent,
+        backgroundColor: 'rgba(139, 30, 63, 0.12)',
+        borderWidth: 2,
+        borderDash: [6, 4],
+        pointRadius: 4,
+        pointBackgroundColor: accent,
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        fill: true,
+        tension: 0.2
+      }
+    ]
+  },
+  options: {
+    plugins: {
+      legend: { position: 'top', align: 'end' },
+      tooltip: {
+        callbacks: {
+          label: function(ctx) {
+            return ctx.dataset.label + ': ' + ctx.raw.toFixed(2) + '억';
+          }
+        }
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: { callback: (v) => v + '억' },
+        grid: { color: line },
+        title: { display: true, text: '매입채무 평균 잔액 (억원)', font: { weight: 'bold' } }
+      },
+      x: { grid: { display: false }, title: { display: true, text: '매출 100억 → 매년 +30% 성장 가정', font: { weight: 'bold' } } }
+    }
+  }
+});
+
+// 한눈에 보기: 같은 성장률, 다른 OCF scatter
+new Chart(document.getElementById('chartScatter'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      {
+        label: 'STACK (현금 쌓음)',
+        data: [
+          {x: 112, y: 57.9, label: 'A1'},
+          {x: 100, y: 32.7, label: 'A2'},
+          {x: 160, y: 17.4, label: 'A3'},
+          {x: 152, y: 10.6, label: 'A4'},
+          {x: 161, y: 9.2, label: 'A5'},
+          {x: 159, y: 8.3, label: 'A6'}
+        ],
+        backgroundColor: pos,
+        borderColor: pos,
+        pointRadius: 10,
+        pointHoverRadius: 14
+      },
+      {
+        label: 'BURN (현금 탐)',
+        data: [
+          {x: 168, y: -11.1, label: 'B1'},
+          {x: 112, y: -20.4, label: 'B2'},
+          {x: 107, y: -27.8, label: 'B3'}
+        ],
+        backgroundColor: neg,
+        borderColor: neg,
+        pointRadius: 10,
+        pointHoverRadius: 14
+      }
+    ]
+  },
+  options: {
+    plugins: {
+      legend: { position: 'top', align: 'end' },
+      tooltip: {
+        callbacks: {
+          label: function(ctx) {
+            return ctx.raw.label + ': YoY +' + ctx.raw.x + '%, OCF ' + (ctx.raw.y >= 0 ? '+' : '') + ctx.raw.y + '%';
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        type: 'linear',
+        min: 80, max: 200,
+        title: { display: true, text: '매출 YoY 성장률 (%)', font: { weight: 'bold' } },
+        grid: { color: line },
+        ticks: { callback: v => '+' + v + '%' }
+      },
+      y: {
+        min: -50, max: 70,
+        title: { display: true, text: 'OCF / 매출 (%)', font: { weight: 'bold' } },
+        grid: {
+          color: (ctx) => ctx.tick.value === 0 ? '#1a1a1a' : line,
+          lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1
+        },
+        ticks: { callback: v => (v >= 0 ? '+' : '') + v + '%' }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
